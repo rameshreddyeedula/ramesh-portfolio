@@ -1,53 +1,75 @@
-# Ramesh Reddy — Developer Portfolio
+# Ramesh Reddy — Python Developer Portfolio
 
-A React + Vite portfolio showcasing Python, Full-Stack Web Development, and AI-powered projects with an animated dark background, cursor-reactive effects, and responsive layout.
+A cinematic, responsive developer portfolio built with **React.js** and **Vite**. It showcases my technical skills, selected projects, GitHub activity, and contact details.
 
-## Folder Structure
+🌐 **Live Portfolio:** [https://rameshreddyeedula.github.io/ramesh-portfolio/](https://rameshreddyeedula.github.io/ramesh-portfolio/)
 
-```text
-ramesh-reddy-portfolio/
-├── index.html
-├── package.json
-├── START_PORTFOLIO.bat
-├── public/
-│   ├── profile.jpg
-│   ├── Ramesh_Reddy_Resume.pdf
-│   └── projects/
-│       ├── skillbridge.jpg
-│       ├── intellidesk.jpg
-│       └── cinescope.jpg
-└── src/
-    ├── main.jsx
-    ├── App.jsx
-    ├── data/
-    │   └── portfolioData.js
-    ├── styles/
-    │   └── global.css
-    └── components/
-        ├── CinematicBackground.jsx
-        ├── Navbar.jsx
-        ├── Hero.jsx
-        ├── About.jsx
-        ├── Skills.jsx
-        ├── Projects.jsx
-        ├── ProjectVisuals.jsx
-        ├── ProjectModal.jsx
-        ├── GitHubActivity.jsx
-        ├── Contact.jsx
-        └── Footer.jsx
-```
+## About
+
+I'm Ramesh Reddy Eedulakanti, a Python Developer based in Hyderabad, Telangana, India. I build full-stack web applications and AI-powered solutions using Python, React.js, Django, JavaScript, and SQL.
+
+## Featured Projects
+
+### 1. SkillBridge
+AI-powered student–job matching platform featuring resume analysis, skill-gap detection, and interview preparation.
+
+- **GitHub:** [SkillBridge](https://github.com/rameshreddyeedula/SkillBridge)
+- **Live Demo:** [Open Project](https://skill-bridge-rose-chi.vercel.app/)
+
+### 2. IntelliDesk AI
+AI-powered task management application with task tracking, SQLite storage, and AI-generated priority and action-step suggestions.
+
+- **GitHub:** [IntelliDesk AI](https://github.com/rameshreddyeedula/IntelliDesk-AI)
+- **Live Demo:** [Open Project](https://intelli-desk-ai-chi.vercel.app/)
+
+### 3. CineScope
+Movie discovery platform built with React.js and the TMDB API, featuring search, filters, sorting, pagination, and favorites.
+
+- **GitHub:** [CineScope](https://github.com/rameshreddyeedula/cinescope)
+- **Live Demo:** [Open Project](https://cinescope-ramesh.netlify.app/)
+
+## Tech Stack
+
+- **Languages:** Python, JavaScript, SQL
+- **Frontend:** React.js, HTML5, CSS3
+- **Backend & APIs:** Django, REST APIs
+- **Database:** SQLite
+- **Tools & Platforms:** Git, GitHub, VS Code, Vercel, Netlify
+- **AI Tools:** Google Gemini, Ollama
+
+## Resume
+
+[View / Download Resume](https://rameshreddyeedula.github.io/ramesh-portfolio/Ramesh_Reddy_Resume.pdf)
 
 ## Run Locally
 
-### Windows (Quick Start)
-Double-click `START_PORTFOLIO.bat` or run:
+### Prerequisites
+- Node.js and npm
+
+### Setup
 
 ```bash
+git clone https://github.com/rameshreddyeedula/ramesh-portfolio.git
+cd ramesh-portfolio
 npm install
 npm run dev
 ```
 
-## Build
+Open the local URL shown by Vite in your browser.
+
+## Production Build
+
 ```bash
 npm run build
+npm run preview
 ```
+
+## Contact
+
+- **GitHub:** [rameshreddyeedula](https://github.com/rameshreddyeedula)
+- **LinkedIn:** [Ramesh Reddy Eedulakanti](https://www.linkedin.com/in/ramesh-reddy-eedulakanti/)
+- **Email:** [eedulakantiramesh@gmail.com](mailto:eedulakantiramesh@gmail.com)
+
+---
+
+© Ramesh Reddy. All rights reserved.
