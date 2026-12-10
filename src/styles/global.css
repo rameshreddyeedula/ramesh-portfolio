@@ -91,37 +91,26 @@ button {
 .aurora {
   position: absolute;
   border-radius: 50%;
-  filter: blur(105px);
-  opacity: 0.44;
+  opacity: 0.55;
   pointer-events: none;
-  will-change: transform;
 }
 
 .aurora-1 {
-  width: 560px;
-  height: 560px;
-  top: -120px;
-  right: -90px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.62), transparent 70%);
+  width: 620px;
+  height: 620px;
+  top: -160px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.36) 0%, rgba(99, 102, 241, 0.08) 42%, transparent 70%);
   animation: auroraFloatA 16s ease-in-out infinite;
 }
 
 .aurora-2 {
-  width: 500px;
-  height: 500px;
+  width: 560px;
+  height: 560px;
   top: 38%;
-  left: -130px;
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.45), transparent 70%);
+  left: -160px;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.28) 0%, rgba(45, 212, 191, 0.06) 44%, transparent 70%);
   animation: auroraFloatB 20s ease-in-out infinite;
-}
-
-.aurora-3 {
-  width: 480px;
-  height: 480px;
-  bottom: -140px;
-  right: 12%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.46), transparent 70%);
-  animation: auroraFloatA 22s ease-in-out infinite reverse;
 }
 
 @keyframes auroraFloatA {
@@ -168,32 +157,29 @@ button {
   position: fixed;
   top: 0;
   left: 0;
-  width: 580px;
-  height: 580px;
+  width: 420px;
+  height: 420px;
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(
     circle,
-    rgba(56, 189, 248, 0.2) 0%,
-    rgba(99, 102, 241, 0.14) 34%,
+    rgba(56, 189, 248, 0.18) 0%,
+    rgba(99, 102, 241, 0.12) 34%,
     transparent 70%
   );
   transition: opacity 0.3s ease;
-  will-change: transform;
 }
 
 .cursor-ring {
   position: fixed;
   top: 0;
   left: 0;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   pointer-events: none;
   border: 1.5px solid rgba(94, 234, 212, 0.65);
-  box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
   transition: opacity 0.25s ease;
-  will-change: transform;
 }
 
 .cursor-dot {
@@ -205,9 +191,7 @@ button {
   border-radius: 50%;
   pointer-events: none;
   background: #5eead4;
-  box-shadow: 0 0 12px #5eead4;
   transition: opacity 0.2s ease;
-  will-change: transform;
 }
 
 .section-wrap {
@@ -248,8 +232,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 120;
-  background: rgba(11, 18, 36, 0.8);
-  backdrop-filter: blur(16px);
+  background: rgba(11, 18, 36, 0.92);
   border-bottom: 1px solid var(--border);
 }
 
@@ -493,10 +476,9 @@ button {
 
 .portrait-glow {
   position: absolute;
-  inset: 14px;
+  inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.4), rgba(45, 212, 191, 0.24), transparent 72%);
-  filter: blur(22px);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.32) 0%, rgba(45, 212, 191, 0.16) 45%, transparent 72%);
 }
 
 .portrait-orbit {

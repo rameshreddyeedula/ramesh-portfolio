@@ -6,7 +6,7 @@ export const profile = {
   location: 'Hyderabad, Telangana, India',
   email: 'eedulakantiramesh@gmail.com',
   phone: '+91 9542620470',
-  photoUrl: '/profile.jpg',
+  photoUrl: import.meta.env.BASE_URL + "profile.jpg",
   githubUsername: 'rameshreddyeedula',
   githubDisplay: 'github.com/rameshreddyeedula',
   github: 'https://github.com/rameshreddyeedula',
@@ -14,7 +14,8 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/ramesh-reddy-eedulakanti/',
   leetcodeDisplay: 'leetcode.com/u/eedulakantiramesh',
   leetcode: 'https://leetcode.com/u/eedulakantiramesh/',
-  resumeUrl: '/Ramesh_Reddy_Resume.pdf',
+  resumeUrl: 'https://drive.google.com/file/d/1h_hmKYpNQtPBdNLS3KgPtMO6KwYzzabg/view?usp=sharing',
+  resumeDownloadUrl: 'https://drive.google.com/uc?export=download&id=1h_hmKYpNQtPBdNLS3KgPtMO6KwYzzabg',
   resumeFileName: 'Ramesh_Reddy_Resume.pdf',
   heroBio:
     'Building full-stack web applications and AI-powered solutions using Python, React.js, Django, and SQL. Passionate about creating practical, scalable applications and turning ideas into real-world products.'
@@ -99,7 +100,7 @@ export const projects = [
     github: 'https://github.com/rameshreddyeedula/SkillBridge',
     live: 'https://skill-bridge-rose-chi.vercel.app/',
     visual: 'skillbridge',
-    imageUrl: '/projects/skillbridge.jpg'
+    imageUrl: import.meta.env.BASE_URL + 'projects/skillbridge.jpg'
   },
   {
     id: 'intellidesk',
@@ -117,7 +118,7 @@ export const projects = [
     github: 'https://github.com/rameshreddyeedula/IntelliDesk-AI',
     live: 'https://intelli-desk-ai-chi.vercel.app/',
     visual: 'intellidesk',
-    imageUrl: '/projects/intellidesk.jpg'
+    imageUrl: import.meta.env.BASE_URL + 'projects/intellidesk.jpg'
   },
   {
     id: 'cinescope',
@@ -134,6 +135,9 @@ export const projects = [
     github: 'https://github.com/rameshreddyeedula/cinescope',
     live: 'https://cinescope-ramesh.netlify.app/',
     visual: 'cinescope',
-    imageUrl: '/projects/cinescope.jpg'
+    imageUrl: import.meta.env.BASE_URL + 'projects/cinescope.jpg'
   }
 ];
+
+
+

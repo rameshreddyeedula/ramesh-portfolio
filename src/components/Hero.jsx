@@ -44,7 +44,7 @@ export default function Hero() {
             </a>
             <a
               className="btn btn-secondary"
-              href={profile.resumeUrl}
+              href={profile.resumeDownloadUrl}
               download={profile.resumeFileName}
             >
               <Download size={16} /> Download Resume

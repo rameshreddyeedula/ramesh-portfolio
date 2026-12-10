@@ -41,31 +41,36 @@ export default function CinematicBackground() {
       window.addEventListener('mouseleave', handleMouseLeave);
     }
 
-    const particleCount = prefersReduced ? 22 : Math.min(68, Math.floor((width * height) / 20000));
+    const particleCount = prefersReduced ? 14 : Math.min(34, Math.floor((width * height) / 36000));
     const particles = Array.from({ length: particleCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.42,
-      vy: (Math.random() - 0.5) * 0.42,
-      radius: Math.random() * 1.9 + 0.9,
-      alpha: Math.random() * 0.45 + 0.22
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      radius: Math.random() * 1.8 + 0.9,
+      alpha: Math.random() * 0.4 + 0.25
     }));
 
-    let rafId;
+    let rafId = 0;
     const render = () => {
+      if (document.hidden) {
+        rafId = requestAnimationFrame(render);
+        return;
+      }
+
       smoothMouse.x += (mouse.x - smoothMouse.x) * 0.16;
       smoothMouse.y += (mouse.y - smoothMouse.y) * 0.16;
-      trailMouse.x += (mouse.x - trailMouse.x) * 0.08;
-      trailMouse.y += (mouse.y - trailMouse.y) * 0.08;
+      trailMouse.x += (mouse.x - trailMouse.x) * 0.09;
+      trailMouse.y += (mouse.y - trailMouse.y) * 0.09;
 
       if (spotlightRef.current && !isTouch) {
         spotlightRef.current.style.transform = `translate3d(${trailMouse.x}px, ${trailMouse.y}px, 0) translate(-50%, -50%)`;
-        spotlightRef.current.style.opacity = mouse.active ? '1' : '0.55';
+        spotlightRef.current.style.opacity = mouse.active ? '1' : '0.45';
       }
 
       if (cursorRingRef.current && !isTouch && !prefersReduced) {
         cursorRingRef.current.style.transform = `translate3d(${smoothMouse.x}px, ${smoothMouse.y}px, 0) translate(-50%, -50%)`;
-        cursorRingRef.current.style.opacity = mouse.active ? '0.95' : '0';
+        cursorRingRef.current.style.opacity = mouse.active ? '0.9' : '0';
       }
 
       if (cursorDotRef.current && !isTouch && !prefersReduced) {
@@ -89,17 +94,17 @@ export default function CinematicBackground() {
           const dx = smoothMouse.x - p.x;
           const dy = smoothMouse.y - p.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 190) {
-            boost = (1 - dist / 190) * 0.75;
+          if (dist < 175) {
+            boost = (1 - dist / 175) * 0.65;
             if (!prefersReduced && dist > 24) {
-              p.x -= (dx / dist) * 0.35;
-              p.y -= (dy / dist) * 0.35;
+              p.x -= (dx / dist) * 0.3;
+              p.y -= (dy / dist) * 0.3;
             }
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(smoothMouse.x, smoothMouse.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 190) * 0.28})`;
-            ctx.lineWidth = 1.1;
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 175) * 0.28})`;
+            ctx.lineWidth = 1;
             ctx.stroke();
           }
         }
@@ -107,18 +112,18 @@ export default function CinematicBackground() {
         for (let j = i + 1; j < particles.length; j += 1) {
           const q = particles[j];
           const dist = Math.hypot(p.x - q.x, p.y - q.y);
-          if (dist < 130) {
+          if (dist < 125) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - dist / 130) * 0.16})`;
-            ctx.lineWidth = 0.85;
+            ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - dist / 125) * 0.16})`;
+            ctx.lineWidth = 0.8;
             ctx.stroke();
           }
         }
 
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius + boost * 1.3, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.radius + boost * 1.1, 0, Math.PI * 2);
         ctx.fillStyle = boost > 0.12
           ? `rgba(94, 234, 212, ${Math.min(0.95, p.alpha + boost)})`
           : `rgba(165, 180, 252, ${p.alpha})`;
@@ -142,7 +147,6 @@ export default function CinematicBackground() {
     <div className="cinematic-bg" aria-hidden="true">
       <div className="aurora aurora-1" />
       <div className="aurora aurora-2" />
-      <div className="aurora aurora-3" />
       <div className="bg-grid" />
       <canvas ref={canvasRef} className="particle-canvas" />
       <div ref={spotlightRef} className="cursor-spotlight" />
