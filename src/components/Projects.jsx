@@ -8,13 +8,13 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-    <section id="projects" className="section-wrap content-section">
+    <section id="projects" className="section-wrap glass-section">
       <div>
-        <h2 className="section-heading">Projects</h2>
-        <p className="section-subtitle">
-          Three deployed projects. Click any preview to inspect full-size, or explore the source code and live demo.
-        </p>
-      </div>
+          <h2 className="section-heading">Projects</h2>
+          <p className="section-subtitle">
+            Three deployed projects. Click any preview to inspect full-size, or explore the source code and live demo.
+          </p>
+        </div>
 
       <div className="projects-grid">
         {projects.map((project) => (

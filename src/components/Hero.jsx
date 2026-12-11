@@ -17,7 +17,7 @@ export default function Hero() {
   const resetTilt = () => setTilt({ x: 0, y: 0 });
 
   return (
-    <section id="home" className="hero-section section-wrap">
+    <section id="home" className="hero-section section-wrap glass-section">
       <div className="hero-grid">
         <motion.div
           className="hero-content"

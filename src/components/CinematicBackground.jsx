@@ -3,8 +3,8 @@ import React, { useEffect, useRef } from 'react';
 export default function CinematicBackground() {
   const canvasRef = useRef(null);
   const spotlightRef = useRef(null);
-  const cursorRingRef = useRef(null);
-  const cursorDotRef = useRef(null);
+  const ringRef = useRef(null);
+  const dotRef = useRef(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,9 +16,10 @@ export default function CinematicBackground() {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const mouse = { x: width * 0.5, y: height * 0.4, active: false };
+    const mouse = { x: width * 0.5, y: height * 0.4, active: false, overInteractive: false };
     const smoothMouse = { x: width * 0.5, y: height * 0.4 };
-    const trailMouse = { x: width * 0.5, y: height * 0.4 };
+    const ringPos = { x: width * 0.5, y: height * 0.4 };
+    const trail = [];
 
     const handleResize = () => {
       width = canvas.width = window.innerWidth;
@@ -29,10 +30,18 @@ export default function CinematicBackground() {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
       mouse.active = true;
+      mouse.overInteractive = Boolean(
+        e.target && e.target.closest && e.target.closest('a, button, input, textarea')
+      );
+      if (!prefersReduced) {
+        trail.push({ x: e.clientX, y: e.clientY, time: performance.now() });
+        if (trail.length > 18) trail.shift();
+      }
     };
 
     const handleMouseLeave = () => {
       mouse.active = false;
+      mouse.overInteractive = false;
     };
 
     window.addEventListener('resize', handleResize);
@@ -41,14 +50,14 @@ export default function CinematicBackground() {
       window.addEventListener('mouseleave', handleMouseLeave);
     }
 
-    const particleCount = prefersReduced ? 14 : Math.min(34, Math.floor((width * height) / 36000));
+    const particleCount = prefersReduced ? 16 : Math.min(42, Math.floor((width * height) / 28000));
     const particles = Array.from({ length: particleCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      radius: Math.random() * 1.8 + 0.9,
-      alpha: Math.random() * 0.4 + 0.25
+      vx: (Math.random() - 0.5) * 0.42,
+      vy: (Math.random() - 0.5) * 0.42,
+      radius: Math.random() * 1.7 + 0.9,
+      alpha: Math.random() * 0.35 + 0.25
     }));
 
     let rafId = 0;
@@ -58,27 +67,51 @@ export default function CinematicBackground() {
         return;
       }
 
-      smoothMouse.x += (mouse.x - smoothMouse.x) * 0.16;
-      smoothMouse.y += (mouse.y - smoothMouse.y) * 0.16;
-      trailMouse.x += (mouse.x - trailMouse.x) * 0.09;
-      trailMouse.y += (mouse.y - trailMouse.y) * 0.09;
+      const now = performance.now();
+      smoothMouse.x += (mouse.x - smoothMouse.x) * 0.14;
+      smoothMouse.y += (mouse.y - smoothMouse.y) * 0.14;
+      ringPos.x += (mouse.x - ringPos.x) * 0.17;
+      ringPos.y += (mouse.y - ringPos.y) * 0.17;
 
       if (spotlightRef.current && !isTouch) {
-        spotlightRef.current.style.transform = `translate3d(${trailMouse.x}px, ${trailMouse.y}px, 0) translate(-50%, -50%)`;
-        spotlightRef.current.style.opacity = mouse.active ? '1' : '0.45';
+        spotlightRef.current.style.transform = `translate3d(${smoothMouse.x}px, ${smoothMouse.y}px, 0) translate(-50%, -50%)`;
+        spotlightRef.current.style.opacity = mouse.active ? '1' : '0.4';
       }
 
-      if (cursorRingRef.current && !isTouch && !prefersReduced) {
-        cursorRingRef.current.style.transform = `translate3d(${smoothMouse.x}px, ${smoothMouse.y}px, 0) translate(-50%, -50%)`;
-        cursorRingRef.current.style.opacity = mouse.active ? '0.9' : '0';
+      if (ringRef.current && !isTouch && !prefersReduced) {
+        const scale = mouse.overInteractive ? 1.24 : 1;
+        ringRef.current.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0) translate(-50%, -50%) scale(${scale})`;
+        ringRef.current.style.opacity = mouse.active ? '1' : '0';
+        ringRef.current.classList.toggle('is-active', mouse.overInteractive);
       }
 
-      if (cursorDotRef.current && !isTouch && !prefersReduced) {
-        cursorDotRef.current.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0) translate(-50%, -50%)`;
-        cursorDotRef.current.style.opacity = mouse.active ? '1' : '0';
+      if (dotRef.current && !isTouch && !prefersReduced) {
+        dotRef.current.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0) translate(-50%, -50%)`;
+        dotRef.current.style.opacity = mouse.active ? '1' : '0';
       }
 
       ctx.clearRect(0, 0, width, height);
+
+      // Draw smooth fading cursor motion trail
+      if (!isTouch && !prefersReduced && trail.length > 1) {
+        while (trail.length > 0 && now - trail[0].time > 280) {
+          trail.shift();
+        }
+        for (let t = 1; t < trail.length; t += 1) {
+          const prev = trail[t - 1];
+          const curr = trail[t];
+          const age = 1 - (now - curr.time) / 280;
+          if (age <= 0) continue;
+          const progress = t / trail.length;
+          ctx.beginPath();
+          ctx.moveTo(prev.x, prev.y);
+          ctx.lineTo(curr.x, curr.y);
+          ctx.strokeStyle = `rgba(94, 234, 212, ${age * progress * 0.42})`;
+          ctx.lineWidth = Math.max(1, progress * 3);
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+      }
 
       for (let i = 0; i < particles.length; i += 1) {
         const p = particles[i];
@@ -94,16 +127,16 @@ export default function CinematicBackground() {
           const dx = smoothMouse.x - p.x;
           const dy = smoothMouse.y - p.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 175) {
-            boost = (1 - dist / 175) * 0.65;
-            if (!prefersReduced && dist > 24) {
-              p.x -= (dx / dist) * 0.3;
-              p.y -= (dy / dist) * 0.3;
+          if (dist < 185) {
+            boost = (1 - dist / 185) * 0.55;
+            if (!prefersReduced && dist > 26) {
+              p.x -= (dx / dist) * 0.24;
+              p.y -= (dy / dist) * 0.24;
             }
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(smoothMouse.x, smoothMouse.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 175) * 0.28})`;
+            ctx.strokeStyle = `rgba(186, 230, 253, ${(1 - dist / 185) * 0.26})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -112,21 +145,21 @@ export default function CinematicBackground() {
         for (let j = i + 1; j < particles.length; j += 1) {
           const q = particles[j];
           const dist = Math.hypot(p.x - q.x, p.y - q.y);
-          if (dist < 125) {
+          if (dist < 140) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - dist / 125) * 0.16})`;
-            ctx.lineWidth = 0.8;
+            ctx.strokeStyle = `rgba(165, 180, 252, ${(1 - dist / 140) * 0.18})`;
+            ctx.lineWidth = 0.85;
             ctx.stroke();
           }
         }
 
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius + boost * 1.1, 0, Math.PI * 2);
-        ctx.fillStyle = boost > 0.12
-          ? `rgba(94, 234, 212, ${Math.min(0.95, p.alpha + boost)})`
-          : `rgba(165, 180, 252, ${p.alpha})`;
+        ctx.arc(p.x, p.y, p.radius + boost * 0.9, 0, Math.PI * 2);
+        ctx.fillStyle = boost > 0.1
+          ? `rgba(224, 242, 254, ${Math.min(0.9, p.alpha + boost)})`
+          : `rgba(199, 210, 254, ${p.alpha})`;
         ctx.fill();
       }
 
@@ -150,8 +183,8 @@ export default function CinematicBackground() {
       <div className="bg-grid" />
       <canvas ref={canvasRef} className="particle-canvas" />
       <div ref={spotlightRef} className="cursor-spotlight" />
-      <div ref={cursorRingRef} className="cursor-ring" />
-      <div ref={cursorDotRef} className="cursor-dot" />
+      <div ref={ringRef} className="cursor-light-ring" />
+      <div ref={dotRef} className="cursor-dot" />
     </div>
   );
 }

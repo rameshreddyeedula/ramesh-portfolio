@@ -33,31 +33,41 @@ export const about = {
 
 export const education = [
   {
-    period: '2022 to 2026',
-    title: 'B.Tech in Electronics and Communication Engineering',
-    institution: 'AVN Institute of Engineering and Technology, Hyderabad · CGPA: 8.4'
+    period: '2022 – 2026',
+    title: 'Bachelor of Technology (B.Tech)',
+    branch: 'Electronics and Communication Engineering',
+    institution: 'AVN Institute of Engineering and Technology, Hyderabad',
+    score: 'CGPA: 8.4 / 10'
   },
   {
-    period: '2020 to 2022',
+    period: '2020 – 2022',
     title: 'Intermediate (MPC)',
-    institution: 'Alphores Junior College, Karimnagar · Percentage: 96%'
+    branch: 'Mathematics, Physics & Chemistry',
+    institution: 'Alphores Junior College, Karimnagar',
+    score: 'Percentage: 96%'
   }
 ];
 
 export const certifications = [
   {
-    title: 'CCBP 4.0 Intensive (Gold, 97%)',
+    title: 'CCBP 4.0 Intensive — Gold Certificate',
     issuer: 'NASSCOM',
+    badge: 'GOLD · 97%',
+    detail: 'Score: 97% (Gold Category)',
     url: 'https://drive.google.com/file/d/14k9EL-vOJlkNzNfyqtTUFqEyh422juyR/view?usp=sharing'
   },
   {
-    title: 'Cloud Computing (Silver, 75%)',
+    title: 'Cloud Computing',
     issuer: 'NPTEL',
+    badge: 'SILVER · 75%',
+    detail: 'Consolidated Score: 75% (Silver)',
     url: 'https://drive.google.com/file/d/1izITWQX6k9eMH9sabZnTdWesTzzcvF2S/view?usp=sharing'
   },
   {
-    title: 'Data Analytics with Python (Elite, 60%)',
+    title: 'Data Analytics with Python',
     issuer: 'NPTEL',
+    badge: 'ELITE · 60%',
+    detail: 'Consolidated Score: 60% (Elite)',
     url: 'https://drive.google.com/file/d/1yZ0BkkbiFTOpyzvN6slJX3TIiV2_uaxL/view?usp=sharing'
   }
 ];

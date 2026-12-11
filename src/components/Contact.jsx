@@ -89,13 +89,13 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="section-wrap content-section">
+    <section id="contact" className="section-wrap glass-section">
       <div>
-        <h2 className="section-heading">Contact</h2>
-        <p className="section-subtitle">
-          Open to Python Developer and Full-Stack roles. Reach out any time.
-        </p>
-      </div>
+          <h2 className="section-heading">Contact</h2>
+          <p className="section-subtitle">
+            Open to Python Developer and Full-Stack roles. Reach out any time.
+          </p>
+        </div>
 
       <div className="contact-grid">
         <div className="contact-list">

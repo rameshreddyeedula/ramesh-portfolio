@@ -22,23 +22,23 @@ function SkillBadgeGrid({ items }) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-wrap content-section">
+    <section id="skills" className="section-wrap glass-section">
       <div>
-        <h2 className="section-heading">Skills</h2>
-        <p className="section-subtitle">
-          The technologies and tools used to build and deploy the projects below.
-        </p>
-      </div>
+          <h2 className="section-heading">Skills</h2>
+          <p className="section-subtitle">
+            The technologies and tools used to build and deploy the projects below.
+          </p>
+        </div>
 
-      <div className="skills-group">
-        <h3 className="skills-group-label">Tech skills</h3>
-        <SkillBadgeGrid items={techSkills} />
-      </div>
+        <div className="skills-group">
+          <h3 className="skills-group-label">Tech skills</h3>
+          <SkillBadgeGrid items={techSkills} />
+        </div>
 
-      <div className="skills-group">
-        <h3 className="skills-group-label">Tools</h3>
-        <SkillBadgeGrid items={tools} />
-      </div>
+        <div className="skills-group">
+          <h3 className="skills-group-label">Tools</h3>
+          <SkillBadgeGrid items={tools} />
+        </div>
     </section>
   );
 }

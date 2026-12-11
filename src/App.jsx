@@ -37,7 +37,7 @@ export default function App() {
 
       <Navbar />
 
-      <main>
+      <main className="main-flow main-sections">
         <Hero />
         <About />
         <Skills />

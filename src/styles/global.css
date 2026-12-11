@@ -1,9 +1,9 @@
 :root {
   --bg: #0c1428;
-  --bg-surface: rgba(20, 31, 61, 0.72);
-  --bg-surface-strong: rgba(23, 36, 70, 0.9);
-  --border: rgba(148, 163, 184, 0.2);
-  --border-hover: rgba(94, 234, 212, 0.45);
+  --bg-surface: rgba(255, 255, 255, 0.032);
+  --bg-surface-strong: rgba(255, 255, 255, 0.065);
+  --border: rgba(255, 255, 255, 0.085);
+  --border-hover: rgba(186, 230, 253, 0.36);
   --text: #f8fafc;
   --text-secondary: #dbeafe;
   --muted: #9fb2d1;
@@ -157,51 +157,60 @@ button {
   position: fixed;
   top: 0;
   left: 0;
-  width: 420px;
-  height: 420px;
+  width: 480px;
+  height: 480px;
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(
     circle,
-    rgba(56, 189, 248, 0.18) 0%,
-    rgba(99, 102, 241, 0.12) 34%,
+    rgba(224, 242, 254, 0.13) 0%,
+    rgba(129, 140, 248, 0.08) 38%,
     transparent 70%
   );
   transition: opacity 0.3s ease;
 }
 
-.cursor-ring {
+.cursor-light-ring {
   position: fixed;
   top: 0;
   left: 0;
-  width: 32px;
-  height: 32px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   pointer-events: none;
-  border: 1.5px solid rgba(94, 234, 212, 0.65);
-  transition: opacity 0.25s ease;
+  border: 2px solid rgba(94, 234, 212, 0.72);
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.24);
+  opacity: 0;
+  transition: opacity 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cursor-light-ring.is-active {
+  border-color: rgba(165, 180, 252, 0.85);
+  box-shadow: 0 0 24px rgba(99, 102, 241, 0.35);
 }
 
 .cursor-dot {
   position: fixed;
   top: 0;
   left: 0;
-  width: 6px;
-  height: 6px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   pointer-events: none;
   background: #5eead4;
+  box-shadow: 0 0 14px rgba(94, 234, 212, 0.9);
+  opacity: 0;
   transition: opacity 0.2s ease;
 }
 
 .section-wrap {
-  width: min(1200px, 92%);
+  width: min(1240px, 93%);
   margin: 0 auto;
   position: relative;
   z-index: 2;
 }
 
-/* Interactive Card Mouse Glow */
+/* Subtle Interactive Card Hover */
 .interactive-card {
   position: relative;
   overflow: hidden;
@@ -215,12 +224,16 @@ button {
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
-    300px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(56, 189, 248, 0.16),
-    rgba(99, 102, 241, 0.08) 45%,
-    transparent 76%
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.1),
+    rgba(99, 102, 241, 0.05) 45%,
+    transparent 75%
   );
   transition: opacity 0.25s ease;
+}
+
+.interactive-card:hover {
+  box-shadow: 0 10px 26px rgba(4, 10, 28, 0.28);
 }
 
 .interactive-card:hover::after {
@@ -237,7 +250,7 @@ button {
 }
 
 .navbar-inner {
-  width: min(1200px, 92%);
+  width: min(1240px, 93%);
   height: 72px;
   margin: 0 auto;
   display: flex;
@@ -269,18 +282,30 @@ button {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 10px;
 }
 
-.nav-links a {
+.nav-item {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
   font-size: 14px;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.nav-links a:hover {
-  color: var(--teal);
+.nav-item:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-item.active {
+  color: #5eead4;
+  font-weight: 600;
+  background: rgba(45, 212, 191, 0.14);
+  border-color: rgba(94, 234, 212, 0.45);
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.16);
 }
 
 .nav-resume-btn {
@@ -379,9 +404,32 @@ button {
   color: var(--muted);
 }
 
+.main-flow.main-sections {
+  padding: 28px 0 42px;
+  display: grid;
+  gap: 28px;
+}
+
+.glass-section {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.024) 0%,
+    rgba(255, 255, 255, 0.008) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 22px;
+  padding: 40px 44px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.25s ease;
+}
+
+.glass-section:hover {
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
 /* Hero Section */
 .hero-section {
-  padding: 76px 0 84px;
+  padding: 48px 44px;
 }
 
 .hero-grid {
@@ -545,8 +593,31 @@ button {
 
 /* Content Sections */
 .content-section {
-  padding: 76px 0;
-  border-top: 1px solid var(--border);
+  padding: 44px;
+}
+
+.section-heading-sm {
+  margin-bottom: 0;
+  font-size: clamp(22px, 2.6vw, 28px);
+}
+
+.box-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.box-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(99, 102, 241, 0.2);
+  border: 1px solid rgba(129, 140, 248, 0.32);
+  color: #a5b4fc;
+  flex-shrink: 0;
 }
 
 /* About & Education */
@@ -562,7 +633,6 @@ button {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
-  margin-bottom: 42px;
 }
 
 .stat-card {
@@ -650,46 +720,91 @@ button {
   border-color: var(--border-hover);
 }
 
+.edu-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
 .timeline-badge {
   display: inline-block;
   padding: 4px 11px;
   border-radius: 999px;
-  background: rgba(99, 102, 241, 0.2);
+  background: rgba(99, 102, 241, 0.22);
   color: #c7d2fe;
   font-size: 12px;
   font-weight: 600;
-  margin-bottom: 10px;
+}
+
+.edu-score {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(45, 212, 191, 0.16);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  color: #5eead4;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .timeline-card h4 {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-family: var(--font-heading);
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text);
 }
 
-.timeline-card p {
-  margin: 0;
+.edu-branch {
+  margin: 0 0 3px;
   font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.edu-school {
+  margin: 0;
+  font-size: 13px;
   color: var(--muted);
 }
 
 /* Certifications */
+.cert-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.cert-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--teal);
+  margin-bottom: 6px;
+}
+
+.cert-subtitle {
+  margin: 0 auto;
+  max-width: 620px;
+}
+
 .cert-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 18px;
 }
 
 .cert-card {
-  padding: 20px;
-  border-radius: 14px;
+  padding: 22px;
+  border-radius: 16px;
   border: 1px solid var(--border);
   background: var(--bg-surface);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .cert-card:hover {
@@ -701,27 +816,50 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: var(--teal);
+  gap: 10px;
+  margin-bottom: 4px;
 }
 
-.cert-issuer {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
+.cert-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: rgba(99, 102, 241, 0.22);
+  color: #a5b4fc;
 }
 
-.cert-ext {
-  color: var(--muted);
+.cert-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .cert-card h4 {
   margin: 0;
   font-family: var(--font-heading);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text);
+}
+
+.cert-issuer {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.cert-detail {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 .cert-action {
@@ -1592,6 +1730,11 @@ button {
 
 /* Responsive */
 @media (max-width: 980px) {
+  .glass-section,
+  .hero-section {
+    padding: 32px 26px;
+  }
+
   .hero-grid {
     grid-template-columns: 1.15fr 0.85fr;
     gap: 28px;
@@ -1639,8 +1782,15 @@ button {
     display: flex;
   }
 
+  .main-flow.main-sections {
+    padding: 16px 0 28px;
+    gap: 18px;
+  }
+
+  .glass-section,
   .hero-section {
-    padding: 48px 0 64px;
+    padding: 24px 18px;
+    border-radius: 16px;
   }
 
   .hero-grid {
@@ -1658,12 +1808,8 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .content-section {
-    padding: 58px 0;
-  }
-
   .cursor-spotlight,
-  .cursor-ring,
+  .cursor-light-ring,
   .cursor-dot {
     display: none;
   }

@@ -66,7 +66,7 @@ export default function GitHubActivity() {
   ];
 
   return (
-    <section id="github" className="section-wrap content-section">
+    <section id="github" className="section-wrap glass-section">
       <div className="github-head">
         <h2 className="section-heading">GitHub Stats</h2>
         <a
