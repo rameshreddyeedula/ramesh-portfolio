@@ -42,7 +42,6 @@ export const education = [
   {
     period: '2020 – 2022',
     title: 'Intermediate (MPC)',
-    branch: 'Mathematics, Physics & Chemistry',
     institution: 'Alphores Junior College, Karimnagar',
     score: 'Percentage: 96%'
   }

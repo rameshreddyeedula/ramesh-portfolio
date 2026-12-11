@@ -39,7 +39,7 @@ export default function About() {
                   <span className="edu-score">{item.score}</span>
                 </div>
                 <h4>{item.title}</h4>
-                <p className="edu-branch">{item.branch}</p>
+                {item.branch && <p className="edu-branch">{item.branch}</p>}
                 <p className="edu-school">{item.institution}</p>
               </div>
             </div>
