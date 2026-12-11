@@ -1,12 +1,12 @@
 # Ramesh Reddy — Python Developer Portfolio
 
-A cinematic, responsive developer portfolio built with **React.js** and **Vite**. It showcases my technical skills, selected projects, GitHub activity, and contact details.
+A modern, responsive developer portfolio built with **React.js** and **Vite**, showcasing my technical skills, featured projects, development experience, and professional background.
 
 🌐 **Live Portfolio:** [https://ramesh-reddy-portfolio.vercel.app/](https://ramesh-reddy-portfolio.vercel.app/)
 
 ## About
 
-I'm Ramesh Reddy Eedulakanti, a Python Developer based in Hyderabad, Telangana, India. I build full-stack web applications and AI-powered solutions using Python, React.js, Django, JavaScript, and SQL.
+From Hyderabad, India, I enjoy turning ideas into practical applications using modern technologies, with a focus on web development and AI-powered solutions.
 
 ## Featured Projects
 
