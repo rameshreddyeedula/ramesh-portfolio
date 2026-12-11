@@ -2,7 +2,7 @@
 
 A cinematic, responsive developer portfolio built with **React.js** and **Vite**. It showcases my technical skills, selected projects, GitHub activity, and contact details.
 
-🌐 **Live Portfolio:** [https://rameshreddyeedula.github.io/ramesh-portfolio/](https://rameshreddyeedula.github.io/ramesh-portfolio/)
+🌐 **Live Portfolio:** [https://ramesh-reddy-portfolio.vercel.app/](https://ramesh-reddy-portfolio.vercel.app/)
 
 ## About
 
@@ -11,18 +11,21 @@ I'm Ramesh Reddy Eedulakanti, a Python Developer based in Hyderabad, Telangana, 
 ## Featured Projects
 
 ### 1. SkillBridge
+
 AI-powered student–job matching platform featuring resume analysis, skill-gap detection, and interview preparation.
 
 - **GitHub:** [SkillBridge](https://github.com/rameshreddyeedula/SkillBridge)
 - **Live Demo:** [Open Project](https://skill-bridge-rose-chi.vercel.app/)
 
 ### 2. IntelliDesk AI
+
 AI-powered task management application with task tracking, SQLite storage, and AI-generated priority and action-step suggestions.
 
 - **GitHub:** [IntelliDesk AI](https://github.com/rameshreddyeedula/IntelliDesk-AI)
 - **Live Demo:** [Open Project](https://intelli-desk-ai-chi.vercel.app/)
 
 ### 3. CineScope
+
 Movie discovery platform built with React.js and the TMDB API, featuring search, filters, sorting, pagination, and favorites.
 
 - **GitHub:** [CineScope](https://github.com/rameshreddyeedula/cinescope)
@@ -39,11 +42,12 @@ Movie discovery platform built with React.js and the TMDB API, featuring search,
 
 ## Resume
 
-[View / Download Resume](https://rameshreddyeedula.github.io/ramesh-portfolio/Ramesh_Reddy_Resume.pdf)
+[View / Download Latest Resume](https://drive.google.com/file/d/1h_hmKYpNQtPBdNLS3KgPtMO6KwYzzabg/view?usp=sharing)
 
 ## Run Locally
 
 ### Prerequisites
+
 - Node.js and npm
 
 ### Setup
@@ -66,8 +70,10 @@ npm run preview
 
 ## Contact
 
+- **Portfolio:** [ramesh-reddy-portfolio.vercel.app](https://ramesh-reddy-portfolio.vercel.app/)
 - **GitHub:** [rameshreddyeedula](https://github.com/rameshreddyeedula)
 - **LinkedIn:** [Ramesh Reddy Eedulakanti](https://www.linkedin.com/in/ramesh-reddy-eedulakanti/)
+- **LeetCode:** [eedulakantiramesh](https://leetcode.com/u/eedulakantiramesh/)
 - **Email:** [eedulakantiramesh@gmail.com](mailto:eedulakantiramesh@gmail.com)
 
 ---
