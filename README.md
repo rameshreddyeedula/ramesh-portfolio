@@ -35,10 +35,29 @@ Movie discovery platform built with React.js and the TMDB API, featuring search,
 
 - **Languages:** Python, JavaScript, SQL
 - **Frontend:** React.js, HTML5, CSS3
-- **Backend & APIs:** Django, REST APIs
-- **Database:** SQLite
-- **Tools & Platforms:** Git, GitHub, VS Code, Vercel, Netlify
-- **AI Tools:** Google Gemini, Ollama
+- **Backend & APIs:** Django, Python, REST APIs, CRUD Operations
+- **Databases:** SQLite, PostgreSQL
+- **AI Tools & Technologies:** Google Gemini API, Ollama, ChatGPT
+- **Tools & Platforms:** Git, GitHub, VS Code, Netlify, Vercel, Render
+
+## Soft Skills
+
+- Communication
+- Problem Solving
+- Teamwork
+- Time Management
+
+## Education
+
+- **B.Tech in Electronics and Communication Engineering** — AVN Institute of Engineering and Technology, Hyderabad (2022–2026) | CGPA: 8.4
+- **Intermediate** — Alphores Junior College, Karimnagar (2020–2022) | 96%
+
+## Certifications
+
+- NASSCOM — CCBP 4.0 Intensive (Gold, 97%)
+- NPTEL — Cloud Computing (Silver, 75%)
+- NPTEL — Data Analytics with Python (Elite, 60%)
+- Infotact Solutions — Python Development Internship
 
 ## Resume
 
