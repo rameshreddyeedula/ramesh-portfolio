@@ -6,7 +6,7 @@ A modern, responsive developer portfolio built with **React.js** and **Vite**, s
 
 ## About
 
-From Hyderabad, India, I enjoy turning ideas into practical applications using modern technologies, with a focus on web development and AI-powered solutions.
+I am an aspiring Python Developer based in Hyderabad, India, with a strong interest in software development and emerging technologies. I enjoy building practical applications, solving problems through code, and exploring Python, web development, and AI-powered solutions. I am always eager to learn new technologies, improve my skills, and grow as a developer.
 
 ## Featured Projects
 
